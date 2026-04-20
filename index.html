@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Live HTML Preview Mobile</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#e5e7eb;
+            height:100vh;
+            overflow:hidden;
+        }
+
+        .topbar{
+            height:50px;
+            background:#1e40af;
+            color:white;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:16px;
+            font-weight:bold;
+        }
+
+        .main{
+            display:flex;
+            flex-direction:column;
+            height:calc(100vh - 50px);
+        }
+
+        /* EDITOR DI ATAS */
+        .editor{
+            height:45%;
+            padding:10px;
+            background:#f8fafc;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .editor input,
+        .editor textarea{
+            width:100%;
+            border:2px solid #ddd;
+            border-radius:10px;
+            padding:10px;
+            margin-bottom:10px;
+            font-size:14px;
+        }
+
+        .editor textarea{
+            flex:1;
+            resize:none;
+        }
+
+        .buttons{
+            display:flex;
+            gap:10px;
+        }
+
+        .btn{
+            flex:1;
+            padding:10px;
+            border:none;
+            border-radius:10px;
+            color:white;
+            font-weight:bold;
+        }
+
+        .download-btn{background:#2563eb;}
+        .clear-btn{background:#6b7280;}
+
+        /* PREVIEW DI BAWAH */
+        .preview{
+            height:55%;
+            background:#111827;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .phone-frame{
+            width:220px;
+            height:380px;
+            background:black;
+            border-radius:25px;
+            padding:10px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.4);
+            position:relative;
+        }
+
+        .phone-frame::before{
+            content:'';
+            position:absolute;
+            top:4px;
+            left:50%;
+            transform:translateX(-50%);
+            width:50px;
+            height:6px;
+            background:#333;
+            border-radius:10px;
+        }
+
+        .phone-screen{
+            width:100%;
+            height:100%;
+            border:none;
+            border-radius:15px;
+            background:white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">📱 Live HTML Preview</div>
+
+<div class="main">
+    
+    <div class="editor">
+        <input type="text" id="filename" value="index.html">
+        <textarea id="htmlCode"><h1>Hello World!</h1></textarea>
+
+        <div class="buttons">
+            <button class="btn download-btn" onclick="downloadHTML()">Download HTML</button>
+            <button class="btn clear-btn" onclick="clearAll()">Clear</button>
+        </div>
+    </div>
+
+    <div class="preview">
+        <div class="phone-frame">
+            <iframe id="previewFrame" class="phone-screen"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+const htmlCode = document.getElementById('htmlCode');
+const previewFrame = document.getElementById('previewFrame');
+const filenameInput = document.getElementById('filename');
+
+function updatePreview(){
+    previewFrame.srcdoc = htmlCode.value;
+}
+
+function downloadHTML(){
+    const blob = new Blob([htmlCode.value], {type:'text/html'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filenameInput.value || 'index.html';
+    a.click();
+}
+
+function clearAll(){
+    htmlCode.value = '';
+    updatePreview();
+}
+
+htmlCode.addEventListener("input", updatePreview);
+updatePreview();
+</script>
+
+</body>
+</html>
